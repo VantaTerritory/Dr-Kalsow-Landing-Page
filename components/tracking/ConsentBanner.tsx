@@ -78,7 +78,7 @@ export function ConsentBanner() {
           font-size: 12px;
           line-height: 1.55;
           color: var(--text-secondary);
-          font-family: Georgia, serif;
+          font-family: var(--font-sans);
         }
         .consent-copy a {
           text-decoration: underline;

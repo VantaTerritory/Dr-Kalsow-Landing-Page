@@ -46,7 +46,7 @@ export function ThankYouClient() {
           </h1>
           <p
             style={{
-              fontFamily: "Georgia, serif",
+              fontFamily: "var(--font-sans)",
               color: "var(--text-secondary)",
               maxWidth: 520,
               margin: "var(--space-3) auto var(--space-5)",

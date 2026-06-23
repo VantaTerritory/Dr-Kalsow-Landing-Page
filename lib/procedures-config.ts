@@ -21,7 +21,6 @@ export interface Procedure {
   galleryFilter: "Face" | "Breast" | "Body";
   /** card gradient fallback class when no image is supplied */
   gradientClass: string;
-  image?: string;
   /** option label shown in the lead form <select> */
   formLabel: string;
 }
@@ -78,7 +77,6 @@ export const featuredProcedures: Procedure[] = [
       "Refine the shape and proportion of your nose for a balanced, natural profile, without losing what makes you, you.",
     galleryFilter: "Face",
     gradientClass: "procedure-card-grad-1",
-    image: "/img/gallery/ba-02.jpg",
     formLabel: "Rhinoplasty",
   },
   {
@@ -89,7 +87,6 @@ export const featuredProcedures: Procedure[] = [
       "Enhance shape, volume, and symmetry with results tailored to your frame and your goals, beautifully proportionate.",
     galleryFilter: "Breast",
     gradientClass: "procedure-card-grad-2",
-    image: "/img/gallery/ba-06.jpg",
     formLabel: "Breast Augmentation",
   },
   {
@@ -100,7 +97,6 @@ export const featuredProcedures: Procedure[] = [
       "Sculpt the waistline 360° and restore curves with your own fat for a snatched, natural silhouette.",
     galleryFilter: "Body",
     gradientClass: "procedure-card-grad-3",
-    image: "/img/gallery/ba-05.jpg",
     formLabel: "Lipo 360 + BBL",
   },
   {
@@ -111,7 +107,6 @@ export const featuredProcedures: Procedure[] = [
       "A personalized combination of breast and abdomen procedures to restore your pre-pregnancy shape and your confidence.",
     galleryFilter: "Body",
     gradientClass: "procedure-card-grad-1",
-    image: "/img/gallery/ba-04.jpg",
     formLabel: "Mommy Makeover",
   },
   {
@@ -122,7 +117,6 @@ export const featuredProcedures: Procedure[] = [
       "Turn back the clock with natural, refreshed results, never overdone. Look like yourself, years younger.",
     galleryFilter: "Face",
     gradientClass: "procedure-card-grad-2",
-    image: "/img/gallery/ba-03.jpg",
     formLabel: "Facelift",
   },
   {
@@ -133,7 +127,6 @@ export const featuredProcedures: Procedure[] = [
       "Flatten and firm the abdomen by removing excess skin and tightening muscle for a smooth, toned midsection.",
     galleryFilter: "Body",
     gradientClass: "procedure-card-grad-3",
-    image: "/img/gallery/ba-08.jpg",
     formLabel: "Tummy Tuck (Abdominoplasty)",
   },
 ];
