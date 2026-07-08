@@ -9,11 +9,11 @@ export function LeadFormSection() {
     <section className="form-section" id="consult">
       <div className="form-image">
         <Image
-          src="/img/team/team-portrait.jpg"
-          alt={`${siteConfig.surgeon} and team`}
+          src="/img/team/dr-kalsow-lounge.jpg"
+          alt={`${siteConfig.surgeon} in the patient lounge`}
           fill
           sizes="(max-width:768px) 100vw, 50vw"
-          style={{ objectPosition: "center 28%" }}
+          style={{ objectPosition: "center 30%" }}
           loading="lazy"
         />
       </div>

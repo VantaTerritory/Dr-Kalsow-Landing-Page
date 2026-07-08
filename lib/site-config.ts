@@ -31,7 +31,6 @@ export const siteConfig = {
   ratingSource: "RealSelf + Google reviews",
   stats: [
     { value: 5000, suffix: "+", label: "Surgeries Performed" },
-    { value: 15, suffix: "+", label: "Years Experience" },
     { value: 1, suffix: "", label: "Madison Ave Flagship" },
     { value: 4, suffix: "", label: "Board Certifications" },
   ],
@@ -57,11 +56,9 @@ export const siteConfig = {
     { label: "NY Regional Society of Plastic Surgeons", short: "NY Regional", logo: "/img/logo/board-ny-regional.png" },
   ],
 
-  // ---- Social ----
+  // ---- Social (the doctor's own IG; no FB/YT accounts exist) ----
   social: {
-    instagram: "https://www.instagram.com/dreamsplasticsurgery",
-    youtube: "https://www.youtube.com/@dreamsplasticsurgery",
-    facebook: "https://www.facebook.com/dreamsplasticsurgery",
+    instagram: "https://www.instagram.com/doctor.serge/",
   },
 
   // ---- Locations ----
@@ -89,10 +86,10 @@ export const siteConfig = {
     eyebrow: "Why Dr. Kalsow",
     heading: "Dear future and\ncurrent patients,",
     paragraphs: [
-      "My name is Dr. Sergei Kalsow. I'm a Board-Certified plastic surgeon practicing in New York City, with over 15 years of experience and more than 5,000 surgeries performed.",
+      "My name is Dr. Sergei Kalsow. I'm a Board-Certified plastic surgeon practicing in New York City, with more than 5,000 surgeries performed.",
       "The most rewarding part of being a plastic surgeon is seeing how my work improves my patients' lives. I aim to stay up-to-date with the best practices in aesthetic and reconstructive surgery and to deliver the most natural-looking results possible, safely and with care at every step.",
     ],
-    credentials: ["Board-Certified", "15+ Years", "5,000+ Surgeries", "Madison Ave · NYC"],
+    credentials: ["Board-Certified", "5,000+ Surgeries", "Madison Ave · NYC"],
     portrait: "/img/portrait/dr-kalsow-home.jpg",
   },
 

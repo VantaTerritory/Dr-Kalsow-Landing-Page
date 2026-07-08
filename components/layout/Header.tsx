@@ -21,13 +21,7 @@ export function Header({ ctaHref = "/#consult" }: { ctaHref?: string }) {
           <div className="topbar-right">
             <span style={{ opacity: 0.7 }}>FOLLOW</span>
             <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer">
-              IG
-            </a>
-            <a href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer">
-              YT
-            </a>
-            <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer">
-              FB
+              INSTAGRAM
             </a>
           </div>
         </div>

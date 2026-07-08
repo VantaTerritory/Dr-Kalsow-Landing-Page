@@ -17,8 +17,8 @@ export function OfficeShowcase() {
             </h2>
             <p>
               Step into a discreet, fully private practice designed for comfort and confidentiality.
-              Floor-to-ceiling windows frame the Manhattan skyline while you are cared for in a calm,
-              modern setting, never a crowded clinic.
+              In the heart of Midtown Manhattan, you are cared for in a calm, modern setting, never
+              a crowded clinic.
             </p>
             <p>
               From your first consultation through recovery, you are looked after by Dr. Kalsow and a
@@ -28,10 +28,10 @@ export function OfficeShowcase() {
 
           <Reveal className="office-gallery" delay={80}>
             <div className="office-cell office-cell-tall">
-              <Image src="/img/office/office-lounge.jpg" alt="Private patient lounge with Manhattan views" fill sizes="(max-width:768px) 100vw, 30vw" loading="lazy" />
+              <Image src="/img/office/office-lounge.jpg" alt="Private patient lounge" fill sizes="(max-width:768px) 100vw, 30vw" loading="lazy" />
             </div>
             <div className="office-cell">
-              <Image src="/img/office/office-reception.jpg" alt="Reception lounge overlooking the Manhattan skyline" fill sizes="(max-width:768px) 50vw, 25vw" loading="lazy" />
+              <Image src="/img/office/office-reception.jpg" alt="Reception lounge at the Madison Avenue practice" fill sizes="(max-width:768px) 50vw, 25vw" loading="lazy" />
             </div>
             <div className="office-cell">
               <Image src="/img/office/office-suite.jpg" alt="Comfortable consultation lounge" fill sizes="(max-width:768px) 50vw, 25vw" loading="lazy" />

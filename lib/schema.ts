@@ -34,7 +34,7 @@ export function buildJsonLd() {
       bestRating: "5",
       ratingCount: "5000",
     },
-    sameAs: [siteConfig.social.instagram, siteConfig.social.youtube, siteConfig.social.facebook],
+    sameAs: [siteConfig.social.instagram],
   };
 
   const faqPage = {

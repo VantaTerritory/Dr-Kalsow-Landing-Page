@@ -16,7 +16,7 @@ const PROPS = [
   {
     Icon: Stethoscope,
     title: "5,000+ Procedures",
-    body: "Over 15 years and more than 5,000 surgeries performed, with safety at every step.",
+    body: "More than 5,000 surgeries performed, with safety at every step.",
   },
   {
     Icon: HeartHandshake,

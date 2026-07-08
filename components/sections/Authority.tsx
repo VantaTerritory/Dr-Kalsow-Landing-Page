@@ -23,8 +23,8 @@ export function Authority() {
             </div>
             <div className="bento-item bento-2">
               <Image
-                src="/img/team/team-aesthetics.jpg"
-                alt="Dreams Plastic Surgery aesthetics team"
+                src="/img/team/kalsow-team.jpg"
+                alt={`${siteConfig.surgeonShort} in consultation at the Madison Avenue practice`}
                 width={300}
                 height={170}
                 style={{ objectPosition: "center 25%" }}
@@ -33,18 +33,18 @@ export function Authority() {
             </div>
             <div className="bento-item bento-3">
               <Image
-                src="/img/team/team-surgeons.jpg"
-                alt={`${siteConfig.surgeonShort} with the surgical team`}
+                src="/img/team/dr-kalsow-whitecoat.jpg"
+                alt={siteConfig.surgeonShort}
                 width={300}
                 height={170}
-                style={{ objectPosition: "center 20%" }}
+                style={{ objectPosition: "center 12%" }}
                 loading="lazy"
               />
             </div>
             <div className="bento-item bento-4">
               <Image
-                src="/img/team/team-group.jpg"
-                alt={`${siteConfig.surgeonShort} and the full Dreams Plastic Surgery team`}
+                src="/img/team/dr-kalsow-or.jpg"
+                alt={`${siteConfig.surgeonShort} in the operating room`}
                 width={600}
                 height={200}
                 style={{ objectPosition: "center 30%" }}
@@ -67,13 +67,15 @@ export function Authority() {
             {a.paragraphs.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
-            <div className="about-credentials">
-              {a.credentials.map((c) => (
-                <span className="about-cred-pill" key={c}>
-                  {c}
-                </span>
-              ))}
-            </div>
+            <a
+              href="https://www.drkalsow.com/about-1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              style={{ marginTop: "auto", alignSelf: "flex-start" }}
+            >
+              More about Dr. Kalsow <span aria-hidden>→</span>
+            </a>
           </Reveal>
         </div>
       </div>

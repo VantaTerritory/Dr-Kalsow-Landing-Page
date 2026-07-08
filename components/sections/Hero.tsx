@@ -54,7 +54,7 @@ export function Hero({
           priority
         />
         <div className="hero-meta">
-          <span>EST. 2009</span>
+          <span>MADISON AVENUE</span>
           <span>NEW YORK CITY</span>
         </div>
       </div>

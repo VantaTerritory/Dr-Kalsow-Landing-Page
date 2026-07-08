@@ -14,7 +14,7 @@ export function MembershipStrip() {
         <div className="membership-track">
           {items.map((m, i) => (
             <div className="membership-item" key={`${m.short}-${i}`} title={m.label} aria-hidden={i >= siteConfig.memberships.length}>
-              <Image src={m.logo} alt={i < siteConfig.memberships.length ? m.label : ""} width={72} height={72} loading="lazy" />
+              <Image src={m.logo} alt={i < siteConfig.memberships.length ? m.label : ""} width={100} height={100} loading="lazy" />
               <span className="membership-name">{m.short}</span>
             </div>
           ))}
