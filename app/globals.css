@@ -670,7 +670,14 @@ h1, h2, h3, h4, h5 { margin: 0 0 var(--space-3); font-weight: var(--fw-medium); 
   color: var(--color-primary-100);
   margin: 0;
 }
-.procedure-signature-cta { flex-shrink: 0; white-space: nowrap; }
+.procedure-signature-link {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: #FFFFFF;
+  border-bottom: none;
+  padding-bottom: 0;
+  font-weight: var(--fw-semibold);
+}
 @media (max-width: 860px) {
   .procedure-signature { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
   .procedure-signature-cta { align-self: stretch; text-align: center; }

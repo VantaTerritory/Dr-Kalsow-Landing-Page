@@ -31,6 +31,9 @@ export function FeaturedProcedures({ exclude }: { exclude?: string }) {
               <span className="procedure-badge">{sig.badge}</span>
               <h3 className="procedure-signature-title">{sig.name}</h3>
               <p className="procedure-signature-blurb">{sig.blurb}</p>
+              <a href="#consult" className="link-arrow procedure-signature-link">
+                Book {sig.name}&nbsp;<span className="nowrap">consult →</span>
+              </a>
             </div>
           </Reveal>
         )}
