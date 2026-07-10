@@ -105,7 +105,7 @@
    BASE
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: 16px; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 80px; color-scheme: light; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 104px; color-scheme: light; }
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -340,17 +340,11 @@ h1, h2, h3, h4, h5 { margin: 0 0 var(--space-3); font-weight: var(--fw-medium); 
   justify-content: space-between;
   align-items: center;
 }
-.logo-group { display: flex; align-items: center; gap: 14px; }
-.logo-mark {
-  font-family: var(--font-display);
-  font-size: 30px;
-  color: var(--text-primary);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1;
+.logo-group { display: flex; align-items: center; }
+.logo-img {
+  height: 62px;
+  width: auto;
 }
-.logo-divider { height: 18px; width: 0.5px; background: var(--border-medium); }
-.logo-name { font-size: 11px; letter-spacing: 0.22em; color: var(--text-accent); font-weight: 500; }
 .header-actions { display: flex; align-items: center; gap: 18px; }
 .header-phone {
   font-size: 13px;
@@ -647,6 +641,74 @@ h1, h2, h3, h4, h5 { margin: 0 0 var(--space-3); font-weight: var(--fw-medium); 
   color: var(--text-accent);
   letter-spacing: 0.08em;
   margin-bottom: var(--space-3);
+}
+
+/* signature / leader procedure — aubergine banner above the grid */
+.procedure-signature {
+  background: var(--color-primary-800);
+  border: 0.5px solid var(--color-primary-600);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgba(37, 26, 46, 0.18);
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.procedure-signature-body { max-width: 720px; }
+.procedure-signature-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 400;
+  color: var(--text-on-dark);
+  margin: 0 0 12px;
+}
+.procedure-signature-blurb {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-primary-100);
+  margin: 0;
+}
+.procedure-signature-cta { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 860px) {
+  .procedure-signature { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .procedure-signature-cta { align-self: stretch; text-align: center; }
+}
+.procedure-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-primary-900);
+  background: var(--color-primary-200);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+
+/* "plus many more procedures" row under the grid */
+.nowrap { white-space: nowrap; }
+
+.procedures-more {
+  margin-top: var(--space-7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+.procedures-more-text {
+  max-width: 620px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
 }
 
 /* ============================================================
@@ -1230,8 +1292,7 @@ h1, h2, h3, h4, h5 { margin: 0 0 var(--space-3); font-weight: var(--fw-medium); 
   .section-py-lg { padding-top: var(--space-8); padding-bottom: var(--space-8); }
   .hero-content, .form-content { padding: var(--space-7) var(--space-5); }
   .hero-image-panel { min-height: 0; }
-  /* header: only the SK mark on tablet + mobile */
-  .logo-divider, .logo-name { display: none; }
+  .logo-img { height: 54px; }
 }
 
 @media (max-width: 768px) {
@@ -1242,6 +1303,7 @@ h1, h2, h3, h4, h5 { margin: 0 0 var(--space-3); font-weight: var(--fw-medium); 
   .header-cta-full { display: none; }
   .header-cta-short { display: inline; }
   .header-cta { padding: 10px 18px; font-size: 10px; letter-spacing: 0.12em; }
+  .logo-img { height: 46px; }
   .hero { grid-template-columns: 1fr; min-height: auto; }
   .hero-image-panel { min-height: 340px; order: -1; margin: 16px 16px 0 16px; border-radius: 200px 200px 16px 16px; }
   .hero-content { padding: var(--space-5) var(--space-3) var(--space-6); max-width: 100%; justify-self: stretch; }

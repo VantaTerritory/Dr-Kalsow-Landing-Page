@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { CallLink } from "@/components/ui/CallLink";
@@ -30,9 +31,14 @@ export function Header({ ctaHref = "/#consult" }: { ctaHref?: string }) {
       <header className="header">
         <div className="header-inner">
           <Link href="/" className="logo-group" aria-label={siteConfig.surgeon}>
-            <span className="logo-mark">SK</span>
-            <span className="logo-divider" />
-            <span className="logo-name">DR. SERGEI KALSOW</span>
+            <Image
+              src="/img/logo/sk-logo-header.png"
+              alt={siteConfig.surgeon}
+              width={1213}
+              height={556}
+              className="logo-img"
+              priority
+            />
           </Link>
 
           <div className="header-actions">

@@ -67,15 +67,6 @@ export function Authority() {
             {a.paragraphs.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
-            <a
-              href="https://www.drkalsow.com/about-1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-              style={{ marginTop: "auto", alignSelf: "flex-start" }}
-            >
-              More about Dr. Kalsow <span aria-hidden>→</span>
-            </a>
           </Reveal>
         </div>
       </div>

@@ -6,7 +6,7 @@ import { ValueProps } from "@/components/sections/ValueProps";
 import { Authority } from "@/components/sections/Authority";
 import { FeaturedProcedures } from "@/components/sections/FeaturedProcedures";
 import { OfficeShowcase } from "@/components/sections/OfficeShowcase";
-import { Press } from "@/components/sections/Press";
+// import { Press } from "@/components/sections/Press"; // hidden until first brand push
 import { SocialProof } from "@/components/sections/SocialProof";
 import { LeadFormSection } from "@/components/sections/LeadFormSection";
 import { Faq } from "@/components/sections/Faq";
@@ -34,7 +34,7 @@ export default function Home() {
         <Authority />
         <FeaturedProcedures />
         <OfficeShowcase />
-        <Press />
+        {/* <Press /> — hidden until first brand push */}
         <SocialProof />
         <LeadFormSection />
         <Faq />

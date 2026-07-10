@@ -23,6 +23,10 @@ export interface Procedure {
   gradientClass: string;
   /** option label shown in the lead form <select> */
   formLabel: string;
+  /** highlights the card as Dr. Kalsow's signature/leader procedure */
+  featured?: boolean;
+  /** small badge shown on a featured card, e.g. "Dr. Kalsow's Specialty" */
+  badge?: string;
 }
 
 /** Full taxonomy grouped exactly as the practice organizes it. */
@@ -30,6 +34,7 @@ export const procedureGroups: Record<ProcedureCategory, { title: string; items: 
   body: {
     title: "Body",
     items: [
+      "Awake Liposuction",
       "Liposuction",
       "Lipo 360 + BBL",
       "Skinny BBL",
@@ -65,6 +70,21 @@ export const procedureGroups: Record<ProcedureCategory, { title: string; items: 
     title: "For Men",
     items: ["Gynecomastia", "Rhinoplasty", "Blepharoplasty", "Liposuction", "Hair Transplant"],
   },
+};
+
+/** Dr. Kalsow's signature/leader procedure — rendered as a highlighted
+ *  block ABOVE the featured grid (not one of the 6 cards). */
+export const signatureProcedure: Procedure = {
+  slug: "awake-liposuction",
+  name: "Awake Liposuction",
+  category: "body",
+  blurb:
+    "Body contouring under local anesthesia — no general anesthesia, less downtime, and you're awake and comfortable throughout. Dr. Kalsow is a recognized leader in awake liposuction in New York City.",
+  galleryFilter: "Body",
+  gradientClass: "procedure-card-grad-3",
+  formLabel: "Awake Liposuction",
+  featured: true,
+  badge: "Dr. Kalsow's Specialty",
 };
 
 /** The 6 featured on the main LP (highest search volume + value). */
