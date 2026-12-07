@@ -2,8 +2,22 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { leadSchema, MIN_FILL_MS } from "@/lib/lead-schema";
 import { siteConfig } from "@/lib/site-config";
+import { normalizeAttribution, type LeadAttribution } from "@/lib/lead-attribution";
+import { classifySource, DECLARED_LABELS, parseDeclaredSource } from "@/lib/lead-source";
 
 export const runtime = "nodejs";
+
+/** utm_* + click IDs in one line; "—" when the session carried none. */
+function campaignLine(a: LeadAttribution | undefined) {
+  if (!a) return "—";
+  const utm = [a.utmSource, a.utmMedium, a.utmCampaign, a.utmTerm, a.utmContent]
+    .filter(Boolean)
+    .join(" / ");
+  const ids = (["gclid", "gbraid", "wbraid", "fbclid", "msclkid"] as const)
+    .filter((k) => a[k])
+    .map((k) => `${k} ${a[k]}`);
+  return [utm, ...ids].filter(Boolean).join(" · ") || "—";
+}
 
 /**
  * Validates the lead, runs spam checks (honeypot + time-trap), emails the
@@ -30,6 +44,12 @@ export async function POST(req: Request) {
   }
   const data = parsed.data;
 
+  // --- lead source: re-sanitized and classified HERE, never trusted from the client.
+  // Internal only: goes to the practice email, never to /api/capi, Pixel or dataLayer.
+  const attribution = normalizeAttribution(data.attribution);
+  const declared = parseDeclaredSource(data.declaredSource);
+  const source = classifySource(attribution);
+
   // --- spam checks (return ok:true so bots get no signal, but skip side-effects) ---
   const isSpam =
     (data.company && data.company.length > 0) ||
@@ -52,6 +72,10 @@ export async function POST(req: Request) {
         replyTo: data.email,
         subject: `New consultation lead: ${data.fullName} (${data.procedure})`,
         text: [
+          `Lead source (detected):            ${source.label}`,
+          `Detection evidence:                ${source.evidence}`,
+          `Lead source (declared by patient): ${declared ? DECLARED_LABELS[declared] : "Not answered"}`,
+          ``,
           `New lead from the ${siteConfig.practice} landing page`,
           ``,
           `Name:      ${data.fullName}`,
@@ -59,6 +83,11 @@ export async function POST(req: Request) {
           `Phone:     ${data.phone}`,
           `Procedure: ${data.procedure}`,
           `Message:   ${data.message || "(none)"}`,
+          ``,
+          `Page submitted: ${attribution?.page || "—"}`,
+          `Entry page:     ${attribution?.landingPage || "—"}`,
+          `Campaign:       ${campaignLine(attribution)}`,
+          `Referrer:       ${attribution?.referrer || "—"}`,
           ``,
           `Lead ID:   ${leadId}`,
         ].join("\n"),
@@ -73,6 +102,7 @@ export async function POST(req: Request) {
       leadId,
       name: data.fullName,
       procedure: data.procedure,
+      source: source.channel,
     });
   }
 

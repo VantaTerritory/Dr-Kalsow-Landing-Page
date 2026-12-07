@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { buildJsonLd } from "@/lib/schema";
 import { GtmScript, GtmNoScript } from "@/components/tracking/GtmScript";
 import { ConsentBanner } from "@/components/tracking/ConsentBanner";
+import { AttributionCapture } from "@/components/tracking/AttributionCapture";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <GtmNoScript />
         {children}
         <ConsentBanner />
+        <AttributionCapture />
       </body>
     </html>
   );

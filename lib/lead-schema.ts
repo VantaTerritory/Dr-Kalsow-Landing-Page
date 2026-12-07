@@ -1,5 +1,28 @@
 import { z } from "zod";
 
+const attrField = z.string().max(300).optional();
+
+/**
+ * Session attribution (internal, email only; never sent to ad platforms).
+ * `.catch(undefined)`: a malformed attribution never blocks a lead; the server
+ * re-sanitizes it anyway (lib/lead-attribution → normalizeAttribution).
+ */
+export const attributionSchema = z.object({
+  utmSource: attrField,
+  utmMedium: attrField,
+  utmCampaign: attrField,
+  utmTerm: attrField,
+  utmContent: attrField,
+  gclid: attrField,
+  gbraid: attrField,
+  wbraid: attrField,
+  fbclid: attrField,
+  msclkid: attrField,
+  landingPage: attrField,
+  referrer: attrField,
+  page: attrField,
+});
+
 /** Shared lead schema — used by react-hook-form (client) and the API (server). */
 export const leadSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name").max(120),
@@ -16,6 +39,10 @@ export const leadSchema = z.object({
   // anti-spam (not user-facing)
   company: z.string().max(0).optional().or(z.literal("")), // honeypot — must stay empty
   ts: z.number().int().optional(), // client render timestamp (ms) for time-trap
+  // lead source (internal, email only; never sent to ad platforms)
+  attribution: attributionSchema.optional().catch(undefined),
+  /** "How did you hear about us?" Whitelisted on the server (parseDeclaredSource). */
+  declaredSource: z.string().max(40).optional().catch(undefined),
 });
 
 export type LeadInput = z.infer<typeof leadSchema>;

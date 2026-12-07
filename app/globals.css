@@ -1137,6 +1137,35 @@ h1, h2, h3, h4, h5 { margin: 0 0 var(--space-3); font-weight: var(--fw-medium); 
 .form-textarea { resize: vertical; min-height: 80px; }
 .form-input[aria-invalid="true"], .form-select[aria-invalid="true"] { border-color: var(--color-danger); }
 .form-error { font-size: 11px; color: var(--color-danger); margin: 4px 0 0; }
+/* "How did you hear about us?": native radios as pills (keyboard + screen reader operable) */
+.form-source { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form-source legend { padding: 0; }
+.form-optional { font-weight: 400; letter-spacing: 0.02em; color: var(--text-tertiary); }
+.form-source-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.form-source-option { position: relative; display: inline-flex; }
+.form-source-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.form-source-option label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0.5px solid var(--border-medium);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition-base), background var(--transition-base), color var(--transition-base);
+}
+.form-source-option:hover label { border-color: var(--border-strong); }
+.form-source-option input:checked + label {
+  border-color: var(--color-primary-600);
+  background: var(--color-primary-50);
+  color: var(--color-primary-800);
+  box-shadow: inset 0 0 0 0.5px var(--color-primary-600);
+}
+.form-source-option input:focus-visible + label { outline: 2px solid var(--color-primary-600); outline-offset: 2px; }
 .form-consent { display: flex; gap: 9px; align-items: flex-start; font-size: 11px; color: var(--text-tertiary); line-height: 1.5; font-family: var(--font-sans); }
 .form-consent input { margin-top: 2px; accent-color: var(--color-primary-600); width: 15px; height: 15px; flex-shrink: 0; }
 .form-consent a { text-decoration: underline; }

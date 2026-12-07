@@ -10,6 +10,9 @@ import { procedureSelectOptions } from "@/lib/procedures-config";
 import { siteConfig } from "@/lib/site-config";
 import { hashEmail, hashPhone } from "@/lib/hashing";
 import { useTracking } from "@/components/tracking/useTracking";
+import { SourceQuestion } from "@/components/sections/SourceQuestion";
+import { currentAttribution } from "@/lib/attribution-capture";
+import type { DeclaredSource } from "@/lib/lead-source";
 
 /** sessionStorage key handing the conversion to /thank-you (fires there). */
 export const LEAD_HANDOFF_KEY = "dps_lead_handoff";
@@ -31,6 +34,7 @@ export function LeadForm({
   const mountTs = useRef<number>(0);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [declaredSource, setDeclaredSource] = useState<DeclaredSource | undefined>();
 
   const {
     register,
@@ -67,7 +71,14 @@ export function LeadForm({
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, ts: mountTs.current }),
+        // attribution + declaredSource go to /api/lead (practice email) ONLY;
+        // never into the /thank-you handoff, CAPI, Pixel or dataLayer.
+        body: JSON.stringify({
+          ...data,
+          ts: mountTs.current,
+          attribution: currentAttribution(),
+          declaredSource,
+        }),
       });
       const json = (await res.json()) as { ok: boolean; leadId?: string; error?: string };
       if (!res.ok || !json.ok || !json.leadId) {
@@ -205,6 +216,8 @@ export function LeadForm({
           />
         </div>
       )}
+
+      <SourceQuestion idPrefix={idPrefix} value={declaredSource} onChange={setDeclaredSource} />
 
       <label className="form-consent" htmlFor={`${idPrefix}-consent`}>
         <input id={`${idPrefix}-consent`} type="checkbox" {...register("consent")} />
