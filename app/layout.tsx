@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { buildJsonLd } from "@/lib/schema";
@@ -7,18 +7,23 @@ import { GtmScript, GtmNoScript } from "@/components/tracking/GtmScript";
 import { ConsentBanner } from "@/components/tracking/ConsentBanner";
 import { AttributionCapture } from "@/components/tracking/AttributionCapture";
 
-const cormorant = Cormorant_Garamond({
+// Self-hosted on purpose: Google Fonts sometimes returns URLs without a file
+// extension, which crashes next/font/google and breaks the production build.
+const cormorant = localFont({
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/cormorant-latin-normal.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/cormorant-latin-italic.woff2", weight: "400 600", style: "italic" },
+  ],
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const inter = Inter({
+const inter = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  src: "./fonts/inter-latin-normal.woff2",
+  weight: "400 600",
+  style: "normal",
   display: "swap",
 });
 
