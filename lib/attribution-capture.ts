@@ -1,9 +1,11 @@
 import {
   ATTRIBUTION_MAX,
   ATTRIBUTION_PARAMS,
+  ATTRIBUTION_URL_MAX,
   isInternalHost,
   minimizePath,
   minimizeReferrer,
+  minimizeUrl,
   normalizeAttribution,
   type LeadAttribution,
 } from "./lead-attribution";
@@ -36,7 +38,8 @@ function read(): LeadAttribution | null {
 function fromLocation(): LeadAttribution {
   const url = new URL(window.location.href);
   const data: LeadAttribution = {
-    landingPage: minimizePath(url.pathname + url.search).slice(0, ATTRIBUTION_MAX),
+    landingPage: minimizePath(url.pathname + url.search).slice(0, ATTRIBUTION_URL_MAX),
+    landingUrl: minimizeUrl(url.href).slice(0, ATTRIBUTION_URL_MAX),
   };
   for (const [param, key] of ATTRIBUTION_PARAMS) {
     const v = url.searchParams.get(param);

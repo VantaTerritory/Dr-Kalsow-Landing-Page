@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check } from "lucide-react";
-import { leadSchema, type LeadInput } from "@/lib/lead-schema";
+import { HONEYPOT_FIELD, leadSchema, type LeadInput } from "@/lib/lead-schema";
 import { procedureSelectOptions } from "@/lib/procedures-config";
 import { siteConfig } from "@/lib/site-config";
 import { hashEmail, hashPhone } from "@/lib/hashing";
@@ -49,7 +49,7 @@ export function LeadForm({
       phone: "",
       procedure: defaultProcedure,
       message: "",
-      company: "",
+      [HONEYPOT_FIELD]: "",
     },
   });
 
@@ -107,15 +107,19 @@ export function LeadForm({
   return (
     // eslint-disable-next-line react-hooks/refs -- RHF handleSubmit; refs are read in async handlers, not during render
     <form className="form-fields" onSubmit={handleSubmit(onSubmit)} noValidate>
-      {/* honeypot — visually hidden, must stay empty */}
+      {/* honeypot: people never see it, password managers are told to skip it */}
       <div className="honeypot" aria-hidden>
-        <label htmlFor={`${idPrefix}-company`}>Company</label>
+        <label htmlFor={`${idPrefix}-hp`}>Leave this empty</label>
         <input
-          id={`${idPrefix}-company`}
+          id={`${idPrefix}-hp`}
           type="text"
           tabIndex={-1}
           autoComplete="off"
-          {...register("company")}
+          data-1p-ignore
+          data-lpignore="true"
+          data-bwignore
+          data-form-type="other"
+          {...register(HONEYPOT_FIELD)}
         />
       </div>
 

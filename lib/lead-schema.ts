@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 const attrField = z.string().max(300).optional();
+const attrUrlField = z.string().max(1500).optional();
 
 /**
  * Session attribution (internal, email only; never sent to ad platforms).
@@ -18,10 +19,21 @@ export const attributionSchema = z.object({
   wbraid: attrField,
   fbclid: attrField,
   msclkid: attrField,
-  landingPage: attrField,
+  campaignId: attrField,
+  gadCampaignId: attrField,
+  adId: attrField,
+  landingPage: attrUrlField,
+  landingUrl: attrUrlField,
   referrer: attrField,
   page: attrField,
 });
+
+/**
+ * Invisible anti-bot input. Its name must mean nothing to browser autofill: it
+ * used to be "company", which autofill can fill from a saved address, and
+ * validation then blocked the real lead without showing any error.
+ */
+export const HONEYPOT_FIELD = "hp_x7q2";
 
 /** Shared lead schema — used by react-hook-form (client) and the API (server). */
 export const leadSchema = z.object({
@@ -37,7 +49,7 @@ export const leadSchema = z.object({
   message: z.string().trim().max(1000).optional().or(z.literal("")),
   consent: z.literal(true, { message: "Please agree to be contacted" }),
   // anti-spam (not user-facing)
-  company: z.string().max(0).optional().or(z.literal("")), // honeypot — must stay empty
+  [HONEYPOT_FIELD]: z.string().optional().catch(undefined), // honeypot: never blocks, only flags the email
   ts: z.number().int().optional(), // client render timestamp (ms) for time-trap
   // lead source (internal, email only; never sent to ad platforms)
   attribution: attributionSchema.optional().catch(undefined),

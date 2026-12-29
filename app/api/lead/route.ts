@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { leadSchema, MIN_FILL_MS } from "@/lib/lead-schema";
+import { HONEYPOT_FIELD, leadSchema, MIN_FILL_MS } from "@/lib/lead-schema";
 import { siteConfig } from "@/lib/site-config";
 import { normalizeAttribution, type LeadAttribution } from "@/lib/lead-attribution";
 import { classifySource, DECLARED_LABELS, parseDeclaredSource } from "@/lib/lead-source";
@@ -17,6 +17,29 @@ function campaignLine(a: LeadAttribution | undefined) {
     .filter((k) => a[k])
     .map((k) => `${k} ${a[k]}`);
   return [utm, ...ids].filter(Boolean).join(" · ") || "—";
+}
+
+/**
+ * Google Ads click data, one fixed "key: value" line per parameter, "—" when
+ * the visit did not carry it. Same keys and order as the email sent by
+ * drkalsow-website (/api/consultation), so the Hub parses both the same way.
+ */
+function adsLines(a: LeadAttribution | undefined) {
+  const rows: [string, string | undefined][] = [
+    ["gclid", a?.gclid],
+    ["gbraid", a?.gbraid],
+    ["wbraid", a?.wbraid],
+    ["utm_source", a?.utmSource],
+    ["utm_medium", a?.utmMedium],
+    ["utm_campaign", a?.utmCampaign],
+    ["utm_term", a?.utmTerm],
+    ["utm_content", a?.utmContent],
+    ["campaign_id", a?.campaignId],
+    ["gad_campaignid", a?.gadCampaignId],
+    ["ad_id", a?.adId],
+    ["landing_url", a?.landingUrl],
+  ];
+  return rows.map(([key, value]) => `${key}: ${value || "—"}`);
 }
 
 /**
@@ -51,9 +74,10 @@ export async function POST(req: Request) {
   const source = classifySource(attribution);
 
   // --- spam checks (return ok:true so bots get no signal, but skip side-effects) ---
-  const isSpam =
-    (data.company && data.company.length > 0) ||
-    (typeof data.ts === "number" && Date.now() - data.ts < MIN_FILL_MS);
+  const isSpam = typeof data.ts === "number" && Date.now() - data.ts < MIN_FILL_MS;
+  // A filled honeypot is not dropped: autofill can reach hidden inputs, and a
+  // lost patient costs more than a spam email. It is delivered, flagged.
+  const suspect = Boolean(data[HONEYPOT_FIELD]?.trim());
   const leadId = crypto.randomUUID();
   if (isSpam) {
     return NextResponse.json({ ok: true, leadId });
@@ -70,7 +94,7 @@ export async function POST(req: Request) {
         from,
         to: notify.split(",").map((e) => e.trim()),
         replyTo: data.email,
-        subject: `New consultation lead: ${data.fullName} (${data.procedure})`,
+        subject: `${suspect ? "[Possible spam] " : ""}New consultation lead: ${data.fullName} (${data.procedure})`,
         text: [
           `Lead source (detected):            ${source.label}`,
           `Detection evidence:                ${source.evidence}`,
@@ -88,6 +112,9 @@ export async function POST(req: Request) {
           `Entry page:     ${attribution?.landingPage || "—"}`,
           `Campaign:       ${campaignLine(attribution)}`,
           `Referrer:       ${attribution?.referrer || "—"}`,
+          ``,
+          `GOOGLE ADS TRACKING`,
+          ...adsLines(attribution),
           ``,
           `Lead ID:   ${leadId}`,
         ].join("\n"),

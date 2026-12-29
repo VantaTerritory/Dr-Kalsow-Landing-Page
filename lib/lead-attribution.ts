@@ -17,8 +17,16 @@ export type LeadAttribution = {
   wbraid?: string;
   fbclid?: string;
   msclkid?: string;
+  /** Google Ads: `campaign_id` (tracking template, `{campaignid}`). */
+  campaignId?: string;
+  /** Google Ads: `gad_campaignid` (lo agrega Google con auto-tagging). */
+  gadCampaignId?: string;
+  /** Google Ads: `ad_id` (tracking template, `{creative}`). */
+  adId?: string;
   /** Página de entrada de la sesión (path + solo utm_* / click IDs). */
   landingPage?: string;
+  /** URL original de entrada completa (origin + path + solo parámetros de campaña). */
+  landingUrl?: string;
   /** Origin del referrer externo. */
   referrer?: string;
   /** Página desde la que se envió el formulario (pathname, sin query). */
@@ -36,7 +44,11 @@ export const ATTRIBUTION_KEYS = [
   "wbraid",
   "fbclid",
   "msclkid",
+  "campaignId",
+  "gadCampaignId",
+  "adId",
   "landingPage",
+  "landingUrl",
   "referrer",
   "page",
 ] as const satisfies readonly (keyof LeadAttribution)[];
@@ -53,9 +65,14 @@ export const ATTRIBUTION_PARAMS: readonly [string, keyof LeadAttribution][] = [
   ["wbraid", "wbraid"],
   ["fbclid", "fbclid"],
   ["msclkid", "msclkid"],
+  ["campaign_id", "campaignId"],
+  ["gad_campaignid", "gadCampaignId"],
+  ["ad_id", "adId"],
 ];
 
 export const ATTRIBUTION_MAX = 300;
+/** Las URLs de entrada llevan gclid + UTMs + IDs: más largas que un campo suelto. */
+export const ATTRIBUTION_URL_MAX = 1500;
 
 const ALLOWED_QUERY = new Set(ATTRIBUTION_PARAMS.map(([param]) => param));
 
@@ -80,6 +97,17 @@ export function minimizePath(value: string): string {
   }
 }
 
+/** URL absoluta http(s) con solo los parámetros de campaña. "" si no es válida. */
+export function minimizeUrl(value: string): string {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return url.origin + minimizePath(url.pathname + url.search);
+  } catch {
+    return "";
+  }
+}
+
 /** Referrer reducido a origin: el path y la query pueden traer datos personales. */
 export function minimizeReferrer(value: string): string {
   try {
@@ -97,7 +125,7 @@ export function oneLine(value: string) {
 
 /**
  * Sanea una atribución de origen no confiable: solo claves conocidas, strings
- * de una línea y ≤300, landingPage/page/referrer minimizados, referrer interno
+ * de una línea y ≤300 (URLs de entrada ≤1500), landingPage/page/referrer minimizados, referrer interno
  * descartado. Devuelve undefined si no queda nada.
  */
 export function normalizeAttribution(input: unknown): LeadAttribution | undefined {
@@ -107,9 +135,11 @@ export function normalizeAttribution(input: unknown): LeadAttribution | undefine
   for (const key of ATTRIBUTION_KEYS) {
     const v = raw[key];
     if (typeof v !== "string" || !v.trim()) continue;
-    let clean = oneLine(v).slice(0, ATTRIBUTION_MAX);
+    const max = key === "landingPage" || key === "landingUrl" ? ATTRIBUTION_URL_MAX : ATTRIBUTION_MAX;
+    let clean = oneLine(v).slice(0, max);
     if (key === "page") clean = minimizePath(clean).split("?")[0];
-    else if (key === "landingPage") clean = minimizePath(clean).slice(0, ATTRIBUTION_MAX);
+    else if (key === "landingPage") clean = minimizePath(clean).slice(0, max);
+    else if (key === "landingUrl") clean = minimizeUrl(clean).slice(0, max);
     else if (key === "referrer") {
       clean = minimizeReferrer(clean);
       if (clean && isInternalHost(new URL(clean).hostname)) clean = "";
